@@ -1,15 +1,22 @@
 'use client'
 
 import React from 'react'
-import { Trophy, Instagram, Twitter } from 'lucide-react'
+import Image from 'next/image'
+import { Instagram, Twitter } from 'lucide-react'
 
 export default function UserProfile() {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-4">
         <div className="relative">
-          <div className="w-16 h-16 bg-gradient-to-br from-primary to-yellow-600 rounded-full flex items-center justify-center">
-            <Trophy size={32} className="text-background" />
+          <div className="w-16 h-16 rounded-full overflow-hidden bg-surface-hover flex items-center justify-center">
+            <Image 
+              src="/avatar.png" 
+              alt="User Avatar" 
+              width={64} 
+              height={64}
+              className="object-cover"
+            />
           </div>
         </div>
         

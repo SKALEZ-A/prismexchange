@@ -9,14 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#0B0E11',
-        surface: '#1E2329',
+        background: '#181A20',
+        surface: '#1E2026',
         'surface-hover': '#2B3139',
         border: '#2B3139',
-        primary: '#FCD535',
-        'primary-hover': '#F0B90B',
+        primary: '#F0B90B',
+        'primary-hover': '#FCD535',
+        accent: '#00D4AA',
+        'accent-hover': '#00F5C4',
         success: '#0ECB81',
         danger: '#F6465D',
+        warning: '#FFA500',
+        info: '#3B82F6',
         'text-primary': '#EAECEF',
         'text-secondary': '#848E9C',
         'text-tertiary': '#5E6673',

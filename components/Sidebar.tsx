@@ -1,6 +1,9 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { 
   Home, 
   Wallet, 
@@ -9,56 +12,85 @@ import {
   Users, 
   User, 
   UserPlus, 
-  Settings 
+  Settings,
+  Menu,
+  X
 } from 'lucide-react'
 
 const menuItems = [
-  { icon: Home, label: 'Dashboard', active: true },
-  { icon: Wallet, label: 'Assets', hasSubmenu: true },
-  { icon: ShoppingCart, label: 'Orders', hasSubmenu: true },
-  { icon: Gift, label: 'Rewards Hub' },
-  { icon: Users, label: 'Referral' },
-  { icon: User, label: 'Account', hasSubmenu: true },
-  { icon: UserPlus, label: 'Sub Accounts' },
-  { icon: Settings, label: 'Settings' },
+  { icon: Home, label: 'Dashboard', href: '/dashboard' },
+  { icon: Wallet, label: 'Assets', href: '/assets' },
+  { icon: ShoppingCart, label: 'Orders', href: '/orders' },
+  { icon: Gift, label: 'Rewards Hub', href: '/rewards' },
+  { icon: Users, label: 'Referral', href: '/referral' },
+  { icon: User, label: 'Account', href: '/account' },
+  { icon: UserPlus, label: 'Sub Accounts', href: '/sub-accounts' },
+  { icon: Settings, label: 'Settings', href: '/settings' },
 ]
 
 export default function Sidebar() {
+  const pathname = usePathname()
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
   return (
-    <aside className="w-52 bg-surface border-r border-border flex flex-col">
-      <div className="p-4 border-b border-border">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#0B0E11" />
-              <path d="M2 17L12 22L22 17" stroke="#0B0E11" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M2 12L12 17L22 12" stroke="#0B0E11" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+    <>
+      {/* Mobile Menu Button */}
+      <button
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-surface rounded-lg border border-border hover:bg-surface-hover transition-colors"
+      >
+        {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+
+      {/* Overlay for mobile */}
+      {isMobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 bg-black/50 z-30"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside className={`
+        fixed lg:static inset-y-0 left-0 z-40
+        w-64 lg:w-52 bg-surface border-r border-border flex flex-col
+        transform transition-transform duration-300 ease-in-out
+        ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+      `}>
+        <Link href="/dashboard" className="p-4 border-b border-border block">
+          <div className="flex items-center gap-2">
+            <Image 
+              src="/Binance_Logo.png" 
+              alt="Binance Logo" 
+              width={32} 
+              height={32}
+              className="object-contain"
+            />
+            <span className="text-lg font-semibold text-primary">BINANCE</span>
           </div>
-          <span className="text-primary font-bold text-xl">BINANCE</span>
-        </div>
-      </div>
-      
-      <nav className="flex-1 py-4">
-        {menuItems.map((item, index) => (
-          <button
-            key={index}
-            className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-colors ${
-              item.active
-                ? 'bg-surface-hover text-text-primary'
-                : 'text-text-secondary hover:bg-surface-hover hover:text-text-primary'
-            }`}
-          >
-            <item.icon size={18} />
-            <span className="flex-1 text-left">{item.label}</span>
-            {item.hasSubmenu && (
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                <path d="M4 2L8 6L4 10" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            )}
-          </button>
-        ))}
-      </nav>
-    </aside>
+        </Link>
+        
+        <nav className="flex-1 py-4 overflow-y-auto">
+          {menuItems.map((item, index) => {
+            const isActive = pathname === item.href
+            return (
+              <Link
+                key={index}
+                href={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-all ${
+                  isActive
+                    ? 'bg-primary/10 text-primary border-l-2 border-primary'
+                    : 'text-text-secondary hover:bg-surface-hover hover:text-text-primary border-l-2 border-transparent'
+                }`}
+              >
+                <item.icon size={18} />
+                <span className="flex-1 text-left">{item.label}</span>
+              </Link>
+            )
+          })}
+        </nav>
+      </aside>
+    </>
   )
 }
